@@ -1,0 +1,22 @@
+# 数据集（约 1 GB，不随仓库提交；按 README 第 2 节自行放置）
+data/
+__MACOSX/
+
+# 特征缓存与运行产物
+results/task1_features.npz
+results/*.npz
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+
+# 编辑器与系统
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

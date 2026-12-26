@@ -1,0 +1,110 @@
+{
+  "hazelnut": {
+    "n_train_good": 200,
+    "n_train_bad": 50,
+    "n_test": 55,
+    "n_test_pos": 15,
+    "cv_auc": {
+      "LogisticRegression": 0.994,
+      "RBF-SVM": 0.9881,
+      "RandomForest": 0.9992
+    },
+    "best_model": "RandomForest",
+    "metrics": {
+      "threshold": 0.4075,
+      "precision": 0.8823529411764706,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "accuracy": 0.9636363636363636
+    },
+    "auroc": 0.9966666666666667,
+    "ablation": {
+      "global": {
+        "cv_auc": 0.9713999999999999,
+        "test_auc": 0.9966666666666666
+      },
+      "color": {
+        "cv_auc": 0.9703999999999999,
+        "test_auc": 0.7933333333333334
+      },
+      "global+color": {
+        "cv_auc": 0.994,
+        "test_auc": 0.9933333333333334
+      }
+    },
+    "unsup": {
+      "patchcore": 1.0,
+      "iforest": 0.9683333333333334,
+      "ocsvm": 0.9816666666666666
+    },
+    "confusion_matrix": [
+      [
+        38,
+        2
+      ],
+      [
+        0,
+        15
+      ]
+    ]
+  },
+  "zipper": {
+    "n_train_good": 200,
+    "n_train_bad": 50,
+    "n_test": 47,
+    "n_test_pos": 15,
+    "cv_auc": {
+      "LogisticRegression": 0.9639,
+      "RBF-SVM": 0.9560999999999998,
+      "RandomForest": 0.9437
+    },
+    "best_model": "LogisticRegression",
+    "metrics": {
+      "threshold": 0.540857,
+      "precision": 0.9285714285714286,
+      "recall": 0.8666666666666667,
+      "f1": 0.896551724137931,
+      "accuracy": 0.9361702127659575
+    },
+    "auroc": 0.9875,
+    "ablation": {
+      "global": {
+        "cv_auc": 0.9594999999999999,
+        "test_auc": 0.9791666666666667
+      },
+      "color": {
+        "cv_auc": 0.8626,
+        "test_auc": 0.9458333333333333
+      },
+      "global+color": {
+        "cv_auc": 0.9639,
+        "test_auc": 0.9875
+      }
+    },
+    "unsup": {
+      "patchcore": 0.9416666666666667,
+      "iforest": 0.9270833333333334,
+      "ocsvm": 0.8916666666666667
+    },
+    "confusion_matrix": [
+      [
+        31,
+        1
+      ],
+      [
+        2,
+        13
+      ]
+    ]
+  },
+  "mean_auroc": 0.9920833333333334,
+  "mean_f1": 0.9170258620689655,
+  "mean_auroc_unsup_patch": 0.9708333333333333,
+  "settings": {
+    "resize": 256,
+    "patch_size": 224,
+    "bank": 3000,
+    "cv": "5-fold stratified",
+    "model": "selected by CV AUC"
+  }
+}
