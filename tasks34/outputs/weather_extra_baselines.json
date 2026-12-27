@@ -1,0 +1,20 @@
+{
+  "protocol": "same cleaned windows and same chronological 80/20 split as weather_results.json",
+  "test_size": 5226,
+  "HistGB": {
+    "MAE": 1.8852683668476347,
+    "RMSE": 3.369519209579299,
+    "MAPE_pct": 0.42623419362807624,
+    "R2": 0.9778031339666625,
+    "n_iter": 126
+  },
+  "LSTM": {
+    "MAE": 1.8301633143756884,
+    "RMSE": 3.2993551234828713,
+    "MAPE_pct": 0.41426522904733054,
+    "R2": 0.9787179277280822,
+    "early_stop_val_rmse": 2.4881224632263184,
+    "epochs_run": 16
+  },
+  "elu_seconds": 32.5
+}

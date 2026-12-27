@@ -1,0 +1,141 @@
+{
+  "task": "Task 3 - next-step CO2 forecasting",
+  "windowing": {
+    "window": 12,
+    "horizon": 1,
+    "sampling_interval_minutes": 10,
+    "feature_count": 130,
+    "feature_groups": [
+      "last",
+      "mean",
+      "std",
+      "first",
+      "delta",
+      "slope",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ]
+  },
+  "data": {
+    "raw_rows": 26200,
+    "raw_columns": 22,
+    "raw_numeric_features": 21,
+    "duplicate_timestamps": 1,
+    "rows_after_dedup": 26199,
+    "sentinel_counts": {
+      "wv (m/s)": 1,
+      "max. PAR (µmol/m²/s)": 10,
+      "CO2 (ppm)": 34
+    },
+    "missing_by_column": {
+      "wv (m/s)": 1,
+      "max. PAR (µmol/m²/s)": 10,
+      "CO2 (ppm)": 34
+    },
+    "non_10min_gaps": 1,
+    "max_gap_minutes": 100.0,
+    "date_start": "2020-01-01 00:10:00",
+    "date_end": "2020-07-01 00:00:00",
+    "windows": 26129,
+    "features": 130,
+    "window_length": 12,
+    "train_size": 20903,
+    "test_size": 5226,
+    "train_target_start": "2020-01-01 02:10:00",
+    "train_target_end": "2020-05-25 13:30:00",
+    "test_target_start": "2020-05-25 13:40:00",
+    "test_target_end": "2020-07-01 00:00:00",
+    "co2_min": 393.9,
+    "co2_max": 524.2
+  },
+  "validation": {
+    "protocol": "rolling-origin folds: 50-60%, 60-70%, 70-80%",
+    "folds": [
+      {
+        "fold": 1,
+        "train_end": "2020-04-01 03:00:00",
+        "val_start": "2020-04-01 03:10:00",
+        "val_end": "2020-04-19 06:30:00",
+        "val_size": 2613,
+        "Persistence_RMSE": 2.9496015415190144,
+        "Ridge_RMSE": 2.8121696160830574,
+        "MLP_RMSE": 2.7751857506513864,
+        "Blend_RMSE": 2.775320257308179
+      },
+      {
+        "fold": 2,
+        "train_end": "2020-04-19 06:30:00",
+        "val_start": "2020-04-19 06:40:00",
+        "val_end": "2020-05-07 10:00:00",
+        "val_size": 2613,
+        "Persistence_RMSE": 1.8833876050960594,
+        "Ridge_RMSE": 1.7537649713875874,
+        "MLP_RMSE": 1.690424487162345,
+        "Blend_RMSE": 1.6909980153395556
+      },
+      {
+        "fold": 3,
+        "train_end": "2020-05-07 10:00:00",
+        "val_start": "2020-05-07 10:10:00",
+        "val_end": "2020-05-25 13:30:00",
+        "val_size": 2613,
+        "Persistence_RMSE": 2.876762010181299,
+        "Ridge_RMSE": 2.7315438066518345,
+        "MLP_RMSE": 2.6274251645437117,
+        "Blend_RMSE": 2.6389739056570884
+      }
+    ],
+    "mean_RMSE": {
+      "Persistence": 2.5699170522654575,
+      "Ridge": 2.4324927980408266,
+      "MLP_ensemble": 2.3643451341191475,
+      "Ridge_MLP_blend": 2.3684307261016078
+    }
+  },
+  "test": {
+    "Persistence": {
+      "MAE": 1.8691159586681967,
+      "RMSE": 3.388350407573068,
+      "MAPE_pct": 0.424342153822651,
+      "R2": 0.9775543378795701
+    },
+    "Ridge": {
+      "MAE": 1.8188560094486736,
+      "RMSE": 3.2588354992224895,
+      "MAPE_pct": 0.41323489447213396,
+      "R2": 0.9792374512710513
+    },
+    "MLP_ensemble": {
+      "MAE": 1.8003409915806776,
+      "RMSE": 3.2236859442795907,
+      "MAPE_pct": 0.40807128486673105,
+      "R2": 0.9796829224180094
+    },
+    "Ridge_MLP_blend": {
+      "MAE": 1.781934713541021,
+      "RMSE": 3.21855208561891,
+      "MAPE_pct": 0.4041272673207386,
+      "R2": 0.9797475825315565
+    }
+  },
+  "improvement_over_persistence_pct": 5.011238553564401,
+  "model": {
+    "target_transform": "y_(t+1) - CO2_t",
+    "ridge_alpha": 100.0,
+    "mlp_hidden_layers": [
+      128,
+      64
+    ],
+    "mlp_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "blend_weight_mlp": 0.5,
+    "scaler": "fit on each training split only"
+  }
+}

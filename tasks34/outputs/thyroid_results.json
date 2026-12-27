@@ -1,0 +1,242 @@
+{
+  "task": "Task 4 - unsupervised disease screening",
+  "dataset": {
+    "train_rows": 1839,
+    "train_features": 6,
+    "test_rows": 1933,
+    "test_abnormal": 94,
+    "test_normal": 1839,
+    "test_abnormal_rate": 0.04862907397827212,
+    "column_names": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6"
+    ]
+  },
+  "protocol": {
+    "training_labels": "none (all training rows are normal)",
+    "labels_usage": "test labels used only for final evaluation",
+    "threshold": "99th percentile of the training-normal score distribution",
+    "scaler_fit": "training normals only"
+  },
+  "methods": {
+    "Mahalanobis": {
+      "AUROC": 0.9764152580611573,
+      "AP": 0.8102937695547954,
+      "precision": 0.7368421052631579,
+      "recall": 0.7446808510638298,
+      "F1": 0.7407407407407407,
+      "accuracy": 0.9746508018623901,
+      "balanced_accuracy": 0.8655432531556234,
+      "specificity": 0.9864056552474171,
+      "TP": 70,
+      "FP": 25,
+      "FN": 24,
+      "TN": 1814,
+      "predicted_positive": 95,
+      "threshold": 575.5112883680515
+    },
+    "kNN_40": {
+      "AUROC": 0.9781622759825529,
+      "AP": 0.8080372419945379,
+      "precision": 0.7291666666666666,
+      "recall": 0.7446808510638298,
+      "F1": 0.7368421052631579,
+      "accuracy": 0.9741334712881531,
+      "balanced_accuracy": 0.8652713662605718,
+      "specificity": 0.9858618814573138,
+      "TP": 70,
+      "FP": 26,
+      "FN": 24,
+      "TN": 1813,
+      "predicted_positive": 96,
+      "threshold": 4.129995939099655
+    },
+    "LOF_40": {
+      "AUROC": 0.9669570650098921,
+      "AP": 0.7439555216970404,
+      "precision": 0.6777777777777778,
+      "recall": 0.648936170212766,
+      "F1": 0.6630434782608695,
+      "accuracy": 0.9679255043973098,
+      "balanced_accuracy": 0.8165833651498848,
+      "specificity": 0.9842305600870038,
+      "TP": 61,
+      "FP": 29,
+      "FN": 33,
+      "TN": 1810,
+      "predicted_positive": 90,
+      "threshold": -0.054787060766243297
+    },
+    "OneClassSVM": {
+      "AUROC": 0.9748012911735101,
+      "AP": 0.7680769020618158,
+      "precision": 0.4489795918367347,
+      "recall": 0.9361702127659575,
+      "F1": 0.6068965517241379,
+      "accuracy": 0.9410243145369891,
+      "balanced_accuracy": 0.9387213217173996,
+      "specificity": 0.9412724306688418,
+      "TP": 88,
+      "FP": 108,
+      "FN": 6,
+      "TN": 1731,
+      "predicted_positive": 196,
+      "threshold": 0.0001819929538527105
+    },
+    "GMM_2": {
+      "AUROC": 0.9780986428794558,
+      "AP": 0.8410389906811347,
+      "precision": 0.75,
+      "recall": 0.8936170212765957,
+      "F1": 0.8155339805825242,
+      "accuracy": 0.9803414381789963,
+      "balanced_accuracy": 0.9391956775768514,
+      "specificity": 0.9847743338771071,
+      "TP": 84,
+      "FP": 28,
+      "FN": 10,
+      "TN": 1811,
+      "predicted_positive": 112,
+      "threshold": 21.06322385503759
+    },
+    "IsolationForest": {
+      "AUROC": 0.9802737380398691,
+      "AP": 0.8109142691889528,
+      "precision": 0.8,
+      "recall": 0.851063829787234,
+      "F1": 0.8247422680412371,
+      "accuracy": 0.9824107604759441,
+      "balanced_accuracy": 0.9200941769925839,
+      "specificity": 0.9891245241979336,
+      "TP": 80,
+      "FP": 20,
+      "FN": 14,
+      "TN": 1819,
+      "predicted_positive": 100,
+      "threshold": 0.6198902187517962
+    },
+    "PCA_2": {
+      "AUROC": 0.9541494568046928,
+      "AP": 0.7887691841860142,
+      "precision": 0.7340425531914894,
+      "recall": 0.7340425531914894,
+      "F1": 0.7340425531914894,
+      "accuracy": 0.9741334712881531,
+      "balanced_accuracy": 0.8602241042194532,
+      "specificity": 0.9864056552474171,
+      "TP": 69,
+      "FP": 25,
+      "FN": 25,
+      "TN": 1814,
+      "predicted_positive": 94,
+      "threshold": 25.395811083429876
+    },
+    "IF_GMM_ensemble": {
+      "AUROC": 0.980910069070841,
+      "AP": 0.8592712247803094,
+      "precision": 0.7657657657657657,
+      "recall": 0.9042553191489362,
+      "F1": 0.8292682926829268,
+      "accuracy": 0.9818934299017071,
+      "balanced_accuracy": 0.9450586003031249,
+      "specificity": 0.9858618814573138,
+      "TP": 85,
+      "FP": 26,
+      "FN": 9,
+      "TN": 1813,
+      "predicted_positive": 111,
+      "threshold": 0.9850543478260869
+    }
+  },
+  "final_model": {
+    "name": "IsolationForest + 2-component GMM rank ensemble",
+    "component_weights": "equal",
+    "isolation_forest": {
+      "n_estimators": 300,
+      "contamination": 0.01,
+      "random_state": 42
+    },
+    "gmm": {
+      "n_components": 2,
+      "covariance_type": "full",
+      "random_state": 42
+    },
+    "threshold_quantile": 0.99
+  },
+  "threshold_tradeoff": [
+    {
+      "quantile": 0.9,
+      "threshold": 0.8967934782608696,
+      "precision": 0.3205574912891986,
+      "recall": 0.9787234042553191,
+      "F1": 0.48293963254593175,
+      "TP": 92,
+      "FP": 195,
+      "predicted_positive": 287
+    },
+    {
+      "quantile": 0.95,
+      "threshold": 0.949836956521739,
+      "precision": 0.4564102564102564,
+      "recall": 0.9468085106382979,
+      "F1": 0.615916955017301,
+      "TP": 89,
+      "FP": 106,
+      "predicted_positive": 195
+    },
+    {
+      "quantile": 0.975,
+      "threshold": 0.9682201086956522,
+      "precision": 0.5751633986928104,
+      "recall": 0.9361702127659575,
+      "F1": 0.7125506072874493,
+      "TP": 88,
+      "FP": 65,
+      "predicted_positive": 153
+    },
+    {
+      "quantile": 0.99,
+      "threshold": 0.9850543478260869,
+      "precision": 0.7657657657657657,
+      "recall": 0.9042553191489362,
+      "F1": 0.8292682926829268,
+      "TP": 85,
+      "FP": 26,
+      "predicted_positive": 111
+    },
+    {
+      "quantile": 0.992,
+      "threshold": 0.9866847826086956,
+      "precision": 0.7777777777777778,
+      "recall": 0.8936170212765957,
+      "F1": 0.8316831683168316,
+      "TP": 84,
+      "FP": 24,
+      "predicted_positive": 108
+    },
+    {
+      "quantile": 0.995,
+      "threshold": 0.9914211956521739,
+      "precision": 0.8333333333333334,
+      "recall": 0.851063829787234,
+      "F1": 0.8421052631578947,
+      "TP": 80,
+      "FP": 16,
+      "predicted_positive": 96
+    },
+    {
+      "quantile": 0.998,
+      "threshold": 0.9966358695652174,
+      "precision": 0.9264705882352942,
+      "recall": 0.6702127659574468,
+      "F1": 0.7777777777777778,
+      "TP": 63,
+      "FP": 5,
+      "predicted_positive": 68
+    }
+  ]
+}
